@@ -4,6 +4,7 @@ argparse
 pyyaml
 setuptools
 wheel
+build
 twine
 xonsh
 argcomplete

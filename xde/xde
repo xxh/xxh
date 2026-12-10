@@ -159,7 +159,7 @@ class XxhDevEnv(object):
         argcomplete.autocomplete(parser)
         args = parser.parse_args(sys.argv[2:])
 
-        cd ../xxh && python3 setup.py sdist bdist_wheel && twine upload dist/*
+        cd .. && python3 -m build && twine upload dist/*
 
         if args.remove:
             print('Remove build dirs')
