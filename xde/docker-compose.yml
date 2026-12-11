@@ -39,7 +39,7 @@ services:
 
   arch_p:
     hostname: arch_p
-    image: yantis/archlinux-small-ssh-hpn  # https://github.com/yantis/docker-archlinux-ssh-hpn
+    image: xxh/xxh-dev-arch-p
     volumes:
       - ..:/xxh
 
