@@ -831,7 +831,7 @@ class xxh:
         ))
 
         if p(self.host_xxh_home).resolve() == p('/'):
-            self.eeprint("Host xxh home path {host_xxh_home} looks like /. Please check twice!")
+            self.eeprint(f"Host xxh home path {self.host_xxh_home} looks like /. Please check twice!")
 
         host_info = self.get_host_info()
 
