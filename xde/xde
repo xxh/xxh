@@ -89,7 +89,7 @@ class XxhDevEnv(object):
         argcomplete.autocomplete(parser)
         args = parser.parse_args(sys.argv[2:])
 
-        docker-compose up -d
+        docker compose up -d
 
     def start(self):
         parser = argparse.ArgumentParser(description='')
@@ -97,7 +97,7 @@ class XxhDevEnv(object):
         argcomplete.autocomplete(parser)
         args = parser.parse_args(sys.argv[2:])
 
-        docker-compose start
+        docker compose start
 
     def stop(self):
         parser = argparse.ArgumentParser(description='')
@@ -105,7 +105,7 @@ class XxhDevEnv(object):
         argcomplete.autocomplete(parser)
         args = parser.parse_args(sys.argv[2:])
 
-        docker-compose stop
+        docker compose stop
 
     def remove(self):
         parser = argparse.ArgumentParser(description='')
@@ -114,7 +114,7 @@ class XxhDevEnv(object):
         argcomplete.autocomplete(parser)
         args = parser.parse_args(sys.argv[2:])
 
-        docker-compose rm -f -s
+        docker compose rm -f -s
         if args.full:
             containers = ['xxh/'+str(c).replace('.Dockerfile','') for c in p'.'.glob('xxh-dev-*.Dockerfile')]
             docker image rm @(containers)
@@ -123,8 +123,8 @@ class XxhDevEnv(object):
         return self.test()
 
     def test(self):
-        it = [] if '--not-interactive' in sys.argv or '-ni' in sys.argv else ['-it']
-        r = ![docker exec @(it) xde_start_1 xonsh /xxh/xde/tests/tests.xsh @(sys.argv[2:])]
+        no_tty = ['-T'] if '--not-interactive' in sys.argv or '-ni' in sys.argv else []
+        r = ![docker compose exec @(no_tty) start xonsh /xxh/xde/tests/tests.xsh @(sys.argv[2:])]
         sys.exit(r.rtn)
 
     def g(self):
@@ -149,8 +149,7 @@ class XxhDevEnv(object):
             print(f"Container '{args.container}' found many times: {', '.join(match_containers)}")
             sys.exit(1)
 
-        container_name = f'xde_{args.container}_1'
-        docker exec -it @(container_name) bash
+        docker compose exec @(args.container) bash
 
     def release(self):
         parser = argparse.ArgumentParser(description='')
