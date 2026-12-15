@@ -1,8 +1,7 @@
 argparse
 pyyaml
 requests
-setuptools
-wheel
+build
 twine
 xonsh
 argcomplete
