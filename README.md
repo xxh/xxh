@@ -87,6 +87,7 @@ Currently supported OS for the target host is Linux on x86_64. [ARM support](htt
 | **[osquery](https://github.com/xxh/xxh-shell-osquery)**               | beta       |             | | |
 | **[fish-appimage](https://github.com/xxh/xxh-shell-fish-appimage)**   | alpha      |             | | |
 | **[elvish](https://github.com/krageon/xxh-shell-elvish)**   | alpha      |             | | |
+| **nushell**   | PR is welcome!      |             | | |
 
 [Search xxh shell on Github](https://github.com/search?q=xxh-shell&type=Repositories) or [Bitbucket](https://bitbucket.org/repo/all?name=xxh-shell) or [create your shell entrypoint](https://github.com/xxh/xxh-shell-example) to use another portable shell.  
 
